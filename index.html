@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國中升學大挑戰：五大進路機智問答</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Noto Sans TC & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #fdfbf7 0%, #eef2ff 50%, #f0fdfa 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .font-num {
+            font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+        }
+        /* Tactile 3D Button & Card Press Effect */
+        .btn-3d {
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.15s ease;
+        }
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(2px);
+        }
+
+        /* Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        @keyframes pulseCombo {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .animate-pop-in {
+            animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-shake {
+            animation: shake 0.38s ease-in-out;
+        }
+        .animate-combo {
+            animation: pulseCombo 1s infinite ease-in-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 0.8);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-200 selection:text-indigo-900 flex flex-col">
+
+    <!-- ==================== TOP NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-base sm:text-lg text-slate-800 tracking-tight leading-none">國中升學大挑戰</h1>
+                    <p class="text-[11px] font-bold text-indigo-600 mt-0.5">五大進路機智問答・108課綱版</p>
+                </div>
+            </button>
+
+            <!-- Right Quick Actions -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button onclick="openTeacherModal()" class="btn-3d px-3 sm:px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 border-b-2 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders text-amber-600"></i>
+                    <span class="hidden sm:inline">教師出題</span>
+                    <span class="sm:hidden">出題</span>
+                </button>
+                <button onclick="openEncyclopedia()" class="btn-3d px-3.5 sm:px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-b-2 border-indigo-800 font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>五大進路圖鑑</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== VIEW 1: CLEAN HOME SCREEN ==================== -->
+        <section id="view-home" class="space-y-6 animate-pop-in">
+
+            <!-- Hero Welcome Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-teal-500 text-white p-6 sm:p-8 shadow-xl shadow-indigo-500/15">
+                <!-- Subtle Decorative Shapes -->
+                <div class="absolute -right-8 -top-10 w-48 h-48 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+                <div class="absolute right-12 bottom-4 text-white/10 text-7xl sm:text-8xl pointer-events-none animate-float">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+
+                <div class="relative z-10 max-w-2xl space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-bold text-amber-200">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>高中・高職・五專・綜合高中・進修部 全攻略</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-snug">
+                        選對升學跑道，<br class="sm:hidden">點亮你的未來天賦！
+                    </h2>
+                    <p class="text-sm sm:text-base text-blue-50/95 leading-relaxed">
+                        透過 40 道生活化情境題與最新免學費政策解析，輕鬆搞懂五大升學管道的學習內容、學費補助、未來進路與最適合自己的選擇！
+                    </p>
+                </div>
+            </div>
+
+            <!-- Compact Tactile Game Mode Strip (Zero Vertical Bloat) -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-2.5 sm:p-3 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2 px-2">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </span>
+                    <span class="text-xs sm:text-sm font-black text-slate-700">作答模式：</span>
+                </div>
+
+                <!-- Segmented Pill Switcher + Inline Stepper (5s - 60s) -->
+                <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-xl">
+                    <!-- Timed Mode Pill with Inline Stepper -->
+                    <div id="pill-timed-mode" onclick="setTimerEnabled(true)" class="cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm border border-indigo-200 transition-all select-none">
+                        <i class="fa-solid fa-bolt text-amber-500 text-xs"></i>
+                        <span class="text-xs sm:text-sm font-black">限時刺激</span>
+                        <div class="flex items-center gap-1 ml-1 pl-2 border-l border-slate-200" onclick="event.stopPropagation()">
+                            <button type="button" onclick="stepTimerDuration(-5)" title="減少 5 秒" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 font-black text-xs flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-minus text-[10px]"></i>
+                            </button>
+                            <span id="strip-timer-label" class="font-num font-bold text-xs sm:text-sm text-indigo-600 min-w-[54px] text-center">20 秒</span>
+                            <button type="button" onclick="stepTimerDuration(5)" title="增加 5 秒 (最高 60 秒)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 font-black text-xs flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Relaxed Mode Pill -->
+                    <button type="button" id="pill-relaxed-mode" onclick="setTimerEnabled(false)" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs sm:text-sm transition-all select-none">
+                        <i class="fa-solid fa-leaf text-emerald-500 text-xs"></i>
+                        <span>輕鬆學習 (不限時)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Featured Card: 全領域綜合挑戰 (Instant Play + Teacher Customizer) -->
+            <div class="rounded-3xl bg-white border-2 border-indigo-200 border-b-4 p-5 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl shrink-0 shadow-md shadow-amber-500/20">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <h3 class="text-lg sm:text-xl font-black text-slate-800">全領域綜合挑戰</h3>
+                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black">跨四大主題・共 40 題庫</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            適合課堂搶答或自我總複習！可直接隨機挑戰 15 題，或由老師依課程時間自訂題數與指定題目。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+                    <button onclick="startQuiz('all')" class="btn-3d flex-1 sm:flex-initial px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white border-b-4 border-indigo-800 font-black text-sm shadow-sm flex items-center justify-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span>立即開始 (15題)</span>
+                    </button>
+                    <button onclick="openTeacherModal()" class="btn-3d flex-1 sm:flex-initial px-4 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 border-b-4 border-amber-600 font-black text-sm shadow-sm flex items-center justify-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>教師自訂出題</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2x2 Theme Grid (主題一 ~ 主題四, 10 Questions Each) -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-base sm:text-lg font-black text-slate-800 flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-indigo-600 inline-block"></span>
+                        <span>四大主題分項挑戰</span>
+                    </h3>
+                    <span class="text-xs font-bold text-slate-500">每主題完整收錄 10 道精選題</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Theme 1: Curriculum -->
+                    <button onclick="startQuiz('curriculum')" class="btn-3d text-left group bg-white hover:bg-blue-50/40 rounded-3xl p-5 sm:p-6 border-2 border-slate-200/90 hover:border-blue-400 border-b-4 shadow-sm flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-black">主題一</span>
+                                <span class="font-num text-xs font-black text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-lg border border-blue-200">10 題</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-800 group-hover:text-blue-700 transition-colors">學制與學習內容</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 line-clamp-2">
+                                108課綱選修、高職15群科、五專一貫制、綜高分流與進修部特色。
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Theme 2: Tuition -->
+                    <button onclick="startQuiz('tuition')" class="btn-3d text-left group bg-white hover:bg-emerald-50/40 rounded-3xl p-5 sm:p-6 border-2 border-slate-200/90 hover:border-emerald-400 border-b-4 shadow-sm flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-black">主題二</span>
+                                <span class="font-num text-xs font-black text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">10 題</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-800 group-hover:text-emerald-700 transition-colors">學費與補助政策</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 line-clamp-2">
+                                公私立全面免學費、雜費差異、五專後二年減免與建教合作津貼。
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Theme 3: Future -->
+                    <button onclick="startQuiz('future')" class="btn-3d text-left group bg-white hover:bg-amber-50/40 rounded-3xl p-5 sm:p-6 border-2 border-slate-200/90 hover:border-amber-400 border-b-4 shadow-sm flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-signs-post"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-black">主題三</span>
+                                <span class="font-num text-xs font-black text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-lg border border-amber-200">10 題</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-800 group-hover:text-amber-700 transition-colors">未來升學與就業進路</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 line-clamp-2">
+                                學測、統測、技優甄審加分、二技與插大、產學攜手 3+4 專班。
+                            </p>
+                        </div>
+                    </button>
+
+                    <!-- Theme 4: Aptitude -->
+                    <button onclick="startQuiz('aptitude')" class="btn-3d text-left group bg-white hover:bg-purple-50/40 rounded-3xl p-5 sm:p-6 border-2 border-slate-200/90 hover:border-purple-400 border-b-4 shadow-sm flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-black">主題四</span>
+                                <span class="font-num text-xs font-black text-purple-600 bg-purple-50 px-2.5 py-0.5 rounded-lg border border-purple-200">10 題</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-800 group-hover:text-purple-700 transition-colors">適性選擇與性向配對</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 line-clamp-2">
+                                10 個國三生真實情境案例，分析不同興趣、個性與家庭需求的最佳志願。
+                            </p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: QUIZ GAMEPLAY ==================== -->
+        <section id="view-quiz" class="hidden space-y-5 animate-pop-in">
+            <!-- Top Status Bar (HUD) -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <!-- Left: Question Counter & Quit -->
+                    <div class="flex items-center gap-3">
+                        <button onclick="goHome()" title="返回主畫面" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                            <i class="fa-solid fa-house text-sm"></i>
+                        </button>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="hud-mode-badge" class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-black">全領域綜合</span>
+                                <span class="font-num font-bold text-slate-700 text-sm sm:text-base">
+                                    第 <span id="hud-current" class="text-indigo-600 text-lg">1</span> / <span id="hud-total">15</span> 題
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Center/Right: Lives, Combo & Score -->
+                    <div class="flex items-center gap-2.5 sm:gap-4">
+                        <!-- Lives -->
+                        <div id="hud-lives" class="flex items-center gap-1 bg-rose-50 px-2.5 py-1.5 rounded-xl border border-rose-100 text-rose-500 text-sm">
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-heart"></i>
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+
+                        <!-- Combo Badge -->
+                        <div id="hud-combo-box" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-700 border border-amber-300 font-black text-xs sm:text-sm animate-combo">
+                            <i class="fa-solid fa-fire text-orange-500"></i>
+                            <span id="hud-combo">2</span> 連擊!
+                        </div>
+
+                        <!-- Score -->
+                        <div class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-num font-bold text-sm sm:text-base shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-star text-amber-300 text-xs"></i>
+                            <span id="hud-score">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-teal-400 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-200/80 shadow-md space-y-6">
+                <!-- Question Header: Tags + Countdown Pill -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="q-category-tag" class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-black">學制與學習內容</span>
+                        <span id="q-pathway-tag" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">綜合型高中</span>
+                    </div>
+
+                    <!-- Countdown Timer Pill -->
+                    <div id="timer-container" class="flex items-center gap-2.5 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200">
+                        <i class="fa-solid fa-clock text-indigo-600 text-xs"></i>
+                        <div class="w-24 sm:w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="timer-bar" class="h-full bg-emerald-500 transition-all duration-200 rounded-full" style="width: 100%"></div>
+                        </div>
+                        <span id="timer-text" class="font-num font-bold text-xs sm:text-sm text-slate-700 min-w-[32px] text-right">20s</span>
+                    </div>
+                </div>
+
+                <!-- Question Text -->
+                <h2 id="q-text" class="text-lg sm:text-xl lg:text-2xl font-black text-slate-800 leading-relaxed">
+                    題目載入中...
+                </h2>
+
+                <!-- 2x2 Tactile Option Buttons -->
+                <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 pt-1">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Answer Explanation & Next Button -->
+                <div id="explanation-box" class="hidden rounded-2xl p-5 border-2 space-y-4 animate-pop-in">
+                    <div class="flex items-start gap-3">
+                        <div id="exp-icon" class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0 mt-0.5">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <div class="space-y-1 flex-1">
+                            <h4 id="exp-title" class="font-black text-base">答對了！</h4>
+                            <p id="exp-text" class="text-xs sm:text-sm leading-relaxed text-slate-700"></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-black/5">
+                        <span class="text-[11px] font-bold text-slate-400 hidden sm:inline">提示：可按鍵盤 1~4 作答、Enter 鍵下一題</span>
+                        <button id="next-btn" onclick="nextQuestion()" class="btn-3d ml-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-b-4 border-indigo-800 font-black text-sm sm:text-base flex items-center gap-2 shadow-sm">
+                            <span>下一題</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: RESULTS & ANALYSIS ==================== -->
+        <section id="view-result" class="hidden space-y-6 animate-pop-in">
+            <!-- Score Summary Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-200/80 shadow-md text-center space-y-5">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white text-4xl shadow-lg shadow-amber-500/25 mx-auto">
+                    <i id="result-trophy-icon" class="fa-solid fa-trophy"></i>
+                </div>
+
+                <div class="space-y-1">
+                    <span id="result-rank-badge" class="inline-block px-3.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-black">升學領航大師</span>
+                    <h2 id="result-title" class="text-2xl sm:text-3xl font-black text-slate-800">挑戰完成！</h2>
+                    <p id="result-subtitle" class="text-sm text-slate-500">你對台灣的五大升學管道已經有非常深入的了解囉！</p>
+                </div>
+
+                <!-- 3 Key Metrics -->
+                <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto">
+                    <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-100">
+                        <p class="text-xs font-bold text-indigo-600">總積分</p>
+                        <p id="res-score" class="font-num text-2xl sm:text-3xl font-black text-indigo-900 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100">
+                        <p class="text-xs font-bold text-emerald-600">答對率</p>
+                        <p id="res-accuracy" class="font-num text-2xl sm:text-3xl font-black text-emerald-900 mt-0.5">0%</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-100">
+                        <p class="text-xs font-bold text-amber-600">最高連擊</p>
+                        <p id="res-combo" class="font-num text-2xl sm:text-3xl font-black text-amber-900 mt-0.5">0</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button id="retry-wrong-btn" onclick="retryWrongQuestions()" class="btn-3d hidden px-5 py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white border-b-4 border-orange-700 font-black text-sm flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>錯題重練 (<span id="wrong-count-num">0</span>題)</span>
+                    </button>
+                    <button onclick="restartCurrentMode()" class="btn-3d px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white border-b-4 border-indigo-800 font-black text-sm flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-play"></i>
+                        <span>再玩一次</span>
+                    </button>
+                    <button onclick="openTeacherModal()" class="btn-3d px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-b-4 border-amber-300 font-black text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>重新自訂出題</span>
+                    </button>
+                    <button onclick="goHome()" class="btn-3d px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-b-4 border-slate-300 font-black text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-house"></i>
+                        <span>返回主畫面</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4-Theme Mastery & Interactive Pathway Matcher -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Category Breakdown -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+                    <h3 class="font-black text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-simple text-indigo-600"></i>
+                        <span>四大主題掌握度分析</span>
+                    </h3>
+                    <div id="category-breakdown" class="space-y-3.5">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Interactive Pathway Quick Matcher -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm space-y-4">
+                    <h3 class="font-black text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-compass text-teal-600"></i>
+                        <span>升學路線快速配對小幫手</span>
+                    </h3>
+                    <p class="text-xs text-slate-500">點選最符合你目前想法的描述，看看推薦哪一種升學進路：</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="showPathwayMatch('academic')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs border border-blue-200 transition-colors">喜歡學科理論與探究</button>
+                        <button onclick="showPathwayMatch('vocational')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs border border-emerald-200 transition-colors">喜歡動手實作與考證照</button>
+                        <button onclick="showPathwayMatch('fiveyear')" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs border border-amber-200 transition-colors">想專攻一門專業免高三考</button>
+                        <button onclick="showPathwayMatch('comprehensive')" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs border border-purple-200 transition-colors">還在探索、高二再決定</button>
+                        <button onclick="showPathwayMatch('evening')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-300 transition-colors">想白天工作賺錢、晚上進修</button>
+                    </div>
+                    <div id="pathway-match-result" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        點擊上方任一特質標籤，立即獲得專屬升學建議與行動方向！
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL: TEACHER CUSTOMIZATION PANEL ==================== -->
+    <div id="teacher-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-pop-in">
+            <!-- Sticky Header -->
+            <div class="px-6 py-4 bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black">全領域綜合挑戰：教師自訂出題設定</h2>
+                        <p class="text-xs text-indigo-100">自由設定抽題題數、指定題目與每題作答秒數（5秒～60秒）</p>
+                    </div>
+                </div>
+                <button onclick="closeTeacherModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm">
+
+                <!-- 1. Timer Sync Setting -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-black text-slate-800 flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="fa-solid fa-stopwatch text-indigo-600"></i>
+                            <span>1. 每題作答秒數（最高 60 秒 / 1 分鐘）</span>
+                        </h3>
+                        <label class="inline-flex items-center cursor-pointer select-none bg-white px-3 py-1.5 rounded-xl border border-slate-200">
+                            <input type="checkbox" id="modal-timer-toggle" class="sr-only peer" checked onchange="setTimerEnabled(this.checked)">
+                            <div class="relative w-10 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                            <span id="modal-timer-toggle-text" class="ms-2.5 text-xs font-bold text-slate-700">開啟限時模式</span>
+                        </label>
+                    </div>
+
+                    <div id="modal-timer-controls" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                        <div class="flex items-center gap-3 flex-1">
+                            <input type="range" id="modal-timer-slider" min="5" max="60" step="5" value="20" oninput="syncTimerDuration(this.value)" class="w-full h-2 bg-indigo-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+                            <span id="modal-timer-badge" class="font-num px-3 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs whitespace-nowrap min-w-[92px] text-center">20 秒</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="syncTimerDuration(10)" class="timer-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white hover:bg-indigo-100 text-slate-700 border border-slate-200" data-sec="10">10秒</button>
+                            <button type="button" onclick="syncTimerDuration(20)" class="timer-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white border border-indigo-600" data-sec="20">20秒</button>
+                            <button type="button" onclick="syncTimerDuration(30)" class="timer-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white hover:bg-indigo-100 text-slate-700 border border-slate-200" data-sec="30">30秒</button>
+                            <button type="button" onclick="syncTimerDuration(45)" class="timer-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white hover:bg-indigo-100 text-slate-700 border border-slate-200" data-sec="45">45秒</button>
+                            <button type="button" onclick="syncTimerDuration(60)" class="timer-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white hover:bg-indigo-100 text-slate-700 border border-slate-200" data-sec="60">60秒 (1分鐘)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Selection Mode Tabs -->
+                <div class="space-y-3.5">
+                    <h3 class="font-black text-slate-800 flex items-center gap-2 text-xs sm:text-sm">
+                        <i class="fa-solid fa-list-check text-indigo-600"></i>
+                        <span>2. 選擇出題方式與測驗題數</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" id="sel-mode-random-btn" onclick="switchSelectionMode('random')" class="p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 text-left transition-all flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-shuffle"></i>
+                            </span>
+                            <div>
+                                <p class="font-black text-indigo-900 text-sm">模式 A：依主題自動抽題</p>
+                                <p class="text-xs text-slate-600 mt-0.5">勾選主題範圍，自由決定總題數（1～40 題）</p>
+                            </div>
+                        </button>
+
+                        <button type="button" id="sel-mode-manual-btn" onclick="switchSelectionMode('manual')" class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-left transition-all flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                            </span>
+                            <div>
+                                <p class="font-black text-slate-800 text-sm">模式 B：手動勾選指定題目</p>
+                                <p class="text-xs text-slate-600 mt-0.5">展開全部 40 題清單，精準勾選本堂課要考的題目</p>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- MODE A: RANDOM BY THEME & COUNT -->
+                    <div id="panel-random-mode" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-4">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-slate-600 block">納入抽題的主題範圍（各 10 題）：</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-blue-50/70 border border-blue-200 cursor-pointer select-none">
+                                    <input type="checkbox" class="theme-pool-cb w-4 h-4 accent-indigo-600 rounded" value="curriculum" checked onchange="updateRandomPoolLimit()">
+                                    <span class="font-bold text-slate-800 text-xs sm:text-sm">主題一：學制與學習內容 <span class="text-blue-600 font-num">(10題)</span></span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 cursor-pointer select-none">
+                                    <input type="checkbox" class="theme-pool-cb w-4 h-4 accent-indigo-600 rounded" value="tuition" checked onchange="updateRandomPoolLimit()">
+                                    <span class="font-bold text-slate-800 text-xs sm:text-sm">主題二：學費與補助政策 <span class="text-emerald-600 font-num">(10題)</span></span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer select-none">
+                                    <input type="checkbox" class="theme-pool-cb w-4 h-4 accent-indigo-600 rounded" value="future" checked onchange="updateRandomPoolLimit()">
+                                    <span class="font-bold text-slate-800 text-xs sm:text-sm">主題三：未來升學與就業進路 <span class="text-amber-600 font-num">(10題)</span></span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-purple-50/70 border border-purple-200 cursor-pointer select-none">
+                                    <input type="checkbox" class="theme-pool-cb w-4 h-4 accent-indigo-600 rounded" value="aptitude" checked onchange="updateRandomPoolLimit()">
+                                    <span class="font-bold text-slate-800 text-xs sm:text-sm">主題四：適性選擇與性向配對 <span class="text-purple-600 font-num">(10題)</span></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-bold text-slate-700 text-xs sm:text-sm">
+                                    測驗題數（目前題庫上限：<span id="random-pool-max-text" class="text-indigo-600 font-num font-black">40</span> 題）：
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <input type="number" id="random-count-input" min="1" max="40" value="15" oninput="syncRandomCount(this.value)" class="font-num w-16 px-2 py-1 text-center font-black text-indigo-700 border-2 border-indigo-300 rounded-xl text-sm">
+                                    <span class="font-bold text-slate-600 text-xs">題</span>
+                                </div>
+                            </div>
+
+                            <input type="range" id="random-count-slider" min="1" max="40" value="15" oninput="syncRandomCount(this.value)" class="w-full h-2 bg-indigo-100 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs font-bold text-slate-500 mr-1">快速設定：</span>
+                                <button type="button" onclick="syncRandomCount(5)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 font-bold text-xs border border-slate-200">5 題 (暖身)</button>
+                                <button type="button" onclick="syncRandomCount(10)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 font-bold text-xs border border-slate-200">10 題</button>
+                                <button type="button" onclick="syncRandomCount(15)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 font-bold text-xs border border-slate-200">15 題 (標準)</button>
+                                <button type="button" onclick="syncRandomCount(20)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 font-bold text-xs border border-slate-200">20 題</button>
+                                <button type="button" onclick="syncRandomCount(30)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 font-bold text-xs border border-slate-200">30 題</button>
+                                <button type="button" onclick="syncRandomCount(40)" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 font-bold text-xs border border-slate-200">全部 40 題</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODE B: MANUAL QUESTION PICKER -->
+                    <div id="panel-manual-mode" class="hidden bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-indigo-600 text-white font-black text-xs">
+                                    已勾選 <span id="manual-selected-count" class="font-num">10</span> / 40 題
+                                </span>
+                                <button type="button" onclick="selectAllManual(true)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">全選 40 題</button>
+                                <button type="button" onclick="selectAllManual(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">全部清除</button>
+                            </div>
+                            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
+                                <input type="checkbox" id="manual-shuffle-cb" class="w-4 h-4 accent-indigo-600 rounded">
+                                <span>測驗時隨機打亂題目順序</span>
+                            </label>
+                        </div>
+
+                        <div id="manual-question-groups" class="space-y-3.5 max-h-[300px] overflow-y-auto pr-1">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Banner -->
+                <div id="teacher-modal-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="teacher-modal-error-text">請至少選擇 1 個主題或勾選 1 道題目！</span>
+                </div>
+            </div>
+
+            <!-- Sticky Footer -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
+                <button type="button" onclick="closeTeacherModal()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm">
+                    取消
+                </button>
+                <button type="button" onclick="startTeacherCustomQuiz()" class="btn-3d px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-b-4 border-indigo-800 font-black text-sm sm:text-base shadow-sm flex items-center gap-2">
+                    <i class="fa-solid fa-play"></i>
+                    <span id="start-custom-btn-label">開始測驗 (共 15 題)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: FIVE PATHWAYS ENCYCLOPEDIA ==================== -->
+    <div id="encyclopedia-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-pop-in">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-gradient-to-r from-slate-800 to-indigo-900 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black">五大升學進路完整圖鑑</h2>
+                        <p class="text-xs text-slate-300">高中・高職・五專・綜合高中・進修部 一次搞懂</p>
+                    </div>
+                </div>
+                <button onclick="closeEncyclopedia()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto shrink-0">
+                <button onclick="renderEncyclopedia('all')" class="enc-tab-btn px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs whitespace-nowrap" data-tab="all">全部總覽</button>
+                <button onclick="renderEncyclopedia('general')" class="enc-tab-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-bold text-xs whitespace-nowrap" data-tab="general">普通型高中</button>
+                <button onclick="renderEncyclopedia('vocational')" class="enc-tab-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-bold text-xs whitespace-nowrap" data-tab="vocational">技術型高中 (高職)</button>
+                <button onclick="renderEncyclopedia('fiveyear')" class="enc-tab-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-bold text-xs whitespace-nowrap" data-tab="fiveyear">五專</button>
+                <button onclick="renderEncyclopedia('comprehensive')" class="enc-tab-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-bold text-xs whitespace-nowrap" data-tab="comprehensive">綜合型高中</button>
+                <button onclick="renderEncyclopedia('evening')" class="enc-tab-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-bold text-xs whitespace-nowrap" data-tab="evening">進修部 / 進修學校</button>
+            </div>
+
+            <!-- Content Body -->
+            <div id="encyclopedia-content" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. ENCYCLOPEDIA DATA
+        const ENCYCLOPEDIA_DATA = [
+            {
+                id: 'general',
+                name: '普通型高中',
+                badge: '修業 3 年・學術探究導向',
+                colorClass: 'border-blue-200 bg-blue-50/40',
+                badgeClass: 'bg-blue-100 text-blue-700',
+                icon: 'fa-solid fa-landmark',
+                curriculum: '108課綱包含部定必修、校訂必修、多元選修、加深加廣選修及自然/社會「探究與實作」、自主學習計畫。',
+                tuition: '公私立全面免學費（112學年第2學期起取消排富限制）；仍需繳交雜費與代收代辦費。',
+                future: '主要參加「學測」與「分科測驗」，透過繁星推薦、申請入學、分發入學進入一般大學，亦可用學測成績申請科技大學四技。',
+                suitable: '學科能力均衡、喜歡閱讀與探究理論原因、未來目標明確為一般大學學術科系（如法政、商管、理工、醫農、人文社科）的學生。'
+            },
+            {
+                id: 'vocational',
+                name: '技術型高中（高職）',
+                badge: '修業 3 年・15群科實務與證照',
+                colorClass: 'border-emerald-200 bg-emerald-50/40',
+                badgeClass: 'bg-emerald-100 text-emerald-700',
+                icon: 'fa-solid fa-screwdriver-wrench',
+                curriculum: '分為電機電子、商管、餐旅、設計、機械等 15 群科，兼顧一般科目、專業科目與大量實習實作課程，輔導考取丙/乙級技術士證照。',
+                tuition: '公私立全面免學費；若就讀「建教合作班」、「實用技能學程」或「產業特殊需求類科」，更享 3 年學雜費全免！',
+                future: '主要參加「統測」升學科技大學，具乙級證照或競賽得獎者可走「技優甄審」加分；亦可參加產學攜手 3+4 專班或直接就業。',
+                suitable: '喜歡動手操作、對特定職業技能（如程式設計、烘焙餐飲、繪圖設計、機械電機）有濃厚興趣、希望擁有一技之長的學生。'
+            },
+            {
+                id: 'fiveyear',
+                name: '五年制專科學校（五專）',
+                badge: '修業 5 年・一貫專業培育',
+                colorClass: 'border-amber-200 bg-amber-50/40',
+                badgeClass: 'bg-amber-100 text-amber-700',
+                icon: 'fa-solid fa-user-nurse',
+                curriculum: '5 年一貫制：前 3 年相當於高中職階段，後 2 年相當於大專一、二年級，高三無大型升學考試壓力，深入修習高階專業與臨床/企業實習（以護理科、應用外語、商管設計等最熱門）。',
+                tuition: '前 3 年比照高中職「免學費」；後 2 年依大專收費，就讀私立五專可享每年定額減免 3.5 萬元學雜費補助。',
+                future: '畢業授予「副學士學位」，護理科等可直接報考國家專技執照投入高薪職場；想拿大學文憑可考「二技（2年）」或插班大學大三。',
+                suitable: '志向早早明確（如護理醫療、外語溝通、商務資訊）、希望免除高三升學大考壓力、專注把一門專業學精學深的學生。'
+            },
+            {
+                id: 'comprehensive',
+                name: '綜合型高中',
+                badge: '修業 3 年・高一試探高二分流',
+                colorClass: 'border-purple-200 bg-purple-50/40',
+                badgeClass: 'bg-purple-100 text-purple-700',
+                icon: 'fa-solid fa-code-branch',
+                curriculum: '結合高中與高職課程，高一不分流，修習共同基礎課程與試探課程；高二才依興趣選擇「學術學程（走高中）」或「專門學程（走高職）」。',
+                tuition: '公私立全面免學費，無論高二選擇學術學程或專門學程皆享免學費補助。',
+                future: '兼具雙軌彈性！高三在符合資格下可同時報考「學測」與「統測」，一般大學與科技大學皆可申請。',
+                suitable: '國中畢業時尚未確定要走學術還是技職路線、希望多一年探索試探期再做決定的學生。'
+            },
+            {
+                id: 'evening',
+                name: '進修部（進修學校）',
+                badge: '修業 3 年・夜間/假日彈性進修',
+                colorClass: 'border-slate-200 bg-slate-50/70',
+                badgeClass: 'bg-slate-200 text-slate-700',
+                icon: 'fa-solid fa-moon',
+                curriculum: '上課時間主要安排在夜間或假日，課程務實精簡，修業 3 年期滿取得與日間部「同等效力」的正式畢業證書。',
+                tuition: '同樣納入公私立高中職免學費補助範圍，大幅減輕半工半讀學生的經濟壓力。',
+                future: '白天可累積職場實務經驗與薪資年資，畢業後可報考科技大學或一般大學的「進修部（夜間/假日班）」繼續深造。',
+                suitable: '有家庭經濟考量、希望白天先進入職場學習實務並賺取收入（半工半讀）、同時兼顧取得正式學歷的學生。'
+            }
+        ];
+
+        // 2. COMPREHENSIVE QUESTION BANK (40 Questions: 10 per Theme)
+        const QUESTION_BANK = [
+            // =========================================================================
+            // CATEGORY 1: 學制與學習內容 (curriculum) - 10 Questions
+            // =========================================================================
+            {
+                id: 'c1',
+                category: 'curriculum',
+                categoryName: '學制與學習內容',
+                pathway: '綜合型高中',
+                question: '小明的國中成績中等，畢業時還不確定自己適合走「學術路線」還是「技職實作」，他最適合選擇哪一種學制，能在「高二」才正式分流？',
+                options: [
+                    '綜合型高中（高一先試探，高二再分學術或專門學程）',
+                    '五年制專科學校（入學後每年自由換科系）',
+                    '普通型高中（高二才開始上職業類科課程）',
+                    '技術型高中（高一不分群科，高二才選群）'
+                ],
+                correctIndex: 0,
+                explanation: '「綜合型高中」最大特色就是高一先不分流，修習共同基礎課程與試探課程，讓學生有一年的探索期，高二才依興趣選擇「學術學程（走高中路線）」或「專門學程（走高職路線）」。'
+            },
+            {
+                id: 'c2',
+                category: 'curriculum',
+                categoryName: '學制與學習內容',
+                pathway: '技術型高中(高職)',
+                question: '關於「技術型高中（高職）」的課程規劃，下列敘述何者「正確」？',
+                options: [
+                    '完全不用上國文、英文、數學等一般科目',
+                    '共分為 15 群科，重視專業實習、專題實作與考取技術士證照',
+                    '修業年限為 4 年，比普通高中多 1 年實習',
+                    '只有公立學校才有高職，私立學校都是普通高中'
+                ],
+                correctIndex: 1,
+                explanation: '高職修業年限同樣為 3 年，共分為 15 群科（如電機電子、商管、餐旅、設計等），除了一般基礎科目外，更重視專業實習課程、專題實作，並輔導學生考取勞動部技術士技能檢定證照！'
+            },
+            {
+                id: 'c3',
+                category: 'curriculum',
+                categoryName: '學制與學習內容',
+                pathway: '普通型高中',
+                question: '在 108 課綱之下，「普通型高中」的課程結構不包含下列哪一項？',
+                options: [
+                    '部定必修與校訂必修課程',
+                    '多元選修與加深加廣選修課程',
+                    '彈性學習時間（自主學習計畫）',
+                    '強制每位學生必須考取乙級技術士證照才能畢業'
+                ],
+                correctIndex: 3,
+                explanation: '普通型高中重視基礎學科知識與探究實作，包含部定必修、校訂必修、多元選修、加深加廣選修及自主學習，並無強制考取技術士證照的畢業門檻。'
+            },
+            {
+                id: 'c4',
+                category: 'curriculum',
+                categoryName: '學制與學習內容',
+                pathway: '五專',
+                question: '「五專（五年制專科學校）」的修業年限為 5 年，請問它的課程階段如何劃分？',
+                options: [
+                    '5 年全部都是高中課程，畢業拿高中畢業證書',
+                    '前 3 年相當於高中職階段，後 2 年相當於大專一、二年級',
+                    '前 2 年讀高中，後 3 年直接進工廠實習',
+                    '前 4 年在校上課，第 5 年必須出國交換'
+                ],
+                correctIndex: 1,
+                explanation: '五專採 5 年一貫制，前 3 年相當於高中職階段，後 2 年相當於大專一、二年級，高三時不需要參加大型升學考試，可以更專注在專業技術的深化學習。'
+            },
+            {
+                id: 'c5',
+                category: 'curriculum',
+                categoryName: '學制與學習內容',
+                pathway: '進修部/進修學校',
+                question: '關於「進修部（進修學校）」的上課時間與學歷效力，下列哪一項說法是正確的？',
+                options: [
+                    '上課時間多在夜間或假日，修業 3 年畢業取得與日間部同等效力的學歷',
+                    '只要報名就不用去上課，滿 3 年自動發給畢業證書',
+                    '進修部畢業證書不能用來報考大學或二專',
+                    '進修部只招收 30 歲以上的社會人士，國三畢業生不能報考'
+                ],
+                correctIndex: 0,
+                explanation: '進修部（進修學校）主要提供夜間或假日上課，修業年限通常為 3 年，畢業後取得的畢業證書與日間部具有「同等效力」，同樣可以繼續升學或就業，國三畢業生即可報考！'
+            },
+            {
+                id: 'c6',
+                category: 'curriculum',
+                categoryName: '學制與學習內容',
+                pathway: '五大進路比較',
+                question: '比較台灣五大升學進路的「修業年限」，下列哪一個學制的標準修業年限與其他四者不同？',
+                options: [
+                    '普通型高中',
+                    '技術型高中（高職）',
+                    '五年制專科學校（五專）',
+                    '綜合型高中'
+                ],
+                correctIndex: 2,
+                explanation: '普通高中、技術型高中（高職）、綜合型高中與進修部標準修業年限皆為「3 年」，唯有「五專（五年制專科學校）」為 5 年一貫制。'
+            },
+            {
+                id: 'c7',
+                category: 'curriculum',
+                categoryName: '學制與學習內容',
+                pathway: '技術型高中(高職)',
+                question: '高職的「實用技能學程」與一般高職類科相比，課程設計上最大的特色是什麼？',
+                options: [
+                    '實習與實作課程比例更高，著重培養就業所需的實務技能',
+                    '全部都在上英文與微積分，準備出國留學',
+                    '不需要參加任何實作評量',
+                    '只有假日才需要到學校上課'
+                ],
+                correctIndex: 0,
+                explanation: '實用技能學程是以就業為導向的技職課程，實習實作課程比例比一般高職更高，且享有 3 年免學雜費的優惠，非常適合喜歡動手做的學生！'
+            },
+            {
+                id: 'c8',
+                category: 'curriculum',
+                categoryName: '學制與學習內容',
+                pathway: '普通型高中',
+                question: '108 課綱在普通型高中的自然與社會領域中，特別新增了哪一類強調跨科整合與動手發現問題的必修課程？',
+                options: [
+                    '探究與實作課程',
+                    '汽車板金與噴漆實習',
+                    '美容美髮丙級檢定班',
+                    '飯店房務實務操作'
+                ],
+                correctIndex: 0,
+                explanation: '108 課綱在普通高中自然科學與社會領域皆設有「探究與實作」必修學分，培養學生觀察現象、提出問題、設計實驗或田野調查並分析論證的能力。'
+            },
+            {
+                id: 'c9',
+                category: 'curriculum',
+                categoryName: '學制與學習內容',
+                pathway: '技術型高中(高職)',
+                question: '高職課程除了國英數社自等「一般科目」外，還包含哪兩大類核心專業課程，讓學生從理論學到實作？',
+                options: [
+                    '專業科目與實習科目（含專題實作）',
+                    '大學微積分與博士論文寫作',
+                    '第二外語會話與國際禮儀必修',
+                    '純體育競技與音樂演奏'
+                ],
+                correctIndex: 0,
+                explanation: '技術型高中的課程架構由「一般科目」、「專業科目（專業理論知識）」與「實習科目（含實務操作與專題實作）」三大區塊組成，兼顧理論與實務能力。'
+            },
+            {
+                id: 'c10',
+                category: 'curriculum',
+                categoryName: '學制與學習內容',
+                pathway: '五專',
+                question: '就讀五專（五年制專科學校）四年級與五年級時，學生的身分與課程難度相當於哪一個教育階段？',
+                options: [
+                    '大專院校一、二年級，深入修習高階專業課程與臨床/企業實習',
+                    '國中一、二年級的複習課程',
+                    '高一、高二的基礎通識課程',
+                    '研究所碩士班的論文指導階段'
+                ],
+                correctIndex: 0,
+                explanation: '五專前三年相當於高中職階段，後二年（專四、專五）則相當於大專一、二年級，課程進入高階專業實務、專題製作與校外實習（如醫院臨床實習），畢業即授予「副學士學位」。'
+            },
+
+            // =========================================================================
+            // CATEGORY 2: 學費與補助政策 (tuition) - 10 Questions
+            // =========================================================================
+            {
+                id: 't1',
+                category: 'tuition',
+                categoryName: '學費與補助政策',
+                pathway: '五大進路比較',
+                question: '政府推動「公私立高中職全面免學費」政策後，就讀私立高中職時，家長每學期「仍然需要」繳交哪一類費用？',
+                options: [
+                    '完全不用繳任何一毛錢，連午餐和制服都免費',
+                    '雜費以及代收代辦費（如書籍費、實習實驗費、冷氣費、午餐費等）',
+                    '必須全額繳交學費，畢業後才能申請退費',
+                    '只需繳交給老師的補習費'
+                ],
+                correctIndex: 1,
+                explanation: '「免學費」指的是免除「學費」項目，但學校依規定收取的「雜費」、「實習實驗費」以及「代收代辦費」（書籍、服裝、家長會費、午餐等）仍需由家長繳納喔！'
+            },
+            {
+                id: 't2',
+                category: 'tuition',
+                categoryName: '學費與補助政策',
+                pathway: '五專',
+                question: '小華考上了「私立五專護理科」，請問他在 5 年就讀期間的學費補助規定為何？',
+                options: [
+                    '5 年全部都要自費，沒有任何補助',
+                    '前 3 年比照高中職「免學費」；後 2 年依大專收費，並享有私立大專每年定額減免 3.5 萬元學雜費補助',
+                    '只有第 1 年免學費，後面 4 年全額自費',
+                    '前 3 年全額自費，後 2 年才免學費'
+                ],
+                correctIndex: 1,
+                explanation: '五專「前 3 年」等同高中職階段，享有免學費補助；「後 2 年」等同大專一、二年級，就讀私立五專可適用行政院「拉近公私立學校學雜費差距」方案，每年定額減免 3.5 萬元學雜費！'
+            },
+            {
+                id: 't3',
+                category: 'tuition',
+                categoryName: '學費與補助政策',
+                pathway: '技術型高中(高職)',
+                question: '就讀高職的哪一種班別或學程，除了免學費之外，更享有 3 年「學雜費全免」（連雜費都免繳）的超優福利？',
+                options: [
+                    '建教合作班、實用技能學程、產業特殊需求類科',
+                    '所有普通型高中的數理資優班',
+                    '私立高中的雙語國際實驗班',
+                    '五專的應用外語科'
+                ],
+                correctIndex: 0,
+                explanation: '為鼓勵技職人才培育，就讀高職「建教合作班」、「實用技能學程」以及教育部核定的「產業特殊需求類科」，學生享有 3 年學費與雜費「全免」的補助！'
+            },
+            {
+                id: 't4',
+                category: 'tuition',
+                categoryName: '學費與補助政策',
+                pathway: '普通型高中',
+                question: '自 112 學年度第 2 學期起實施的「全面免學費」政策，針對家庭年所得（排富條款）做了什麼重大調整？',
+                options: [
+                    '取消家庭年所得 148 萬元的排富限制，公私立高中職學生全面免學費（私校單招除外）',
+                    '規定家庭年所得超過 50 萬元就不能免學費',
+                    '只有排名前 10% 的學生才能免學費',
+                    '取消所有公立高中的免學費補助'
+                ],
+                correctIndex: 0,
+                explanation: '自 112 學年度第 2 學期起，政府正式取消原本的家庭年所得 148 萬元排富條款，無論就讀公立或私立高中職（非私校獨立招生管道），所有學生皆享有免學費補助！'
+            },
+            {
+                id: 't5',
+                category: 'tuition',
+                categoryName: '學費與補助政策',
+                pathway: '進修部/進修學校',
+                question: '阿傑因為家庭經濟因素，決定白天在汽車修配廠當學徒、晚上就讀高職「進修部」，請問他是否適用高中職免學費補助？',
+                options: [
+                    '不適用，因為進修部是晚上上課',
+                    '不適用，因為他白天有工作收入',
+                    '適用！進修部學生同樣享有高中職免學費補助政策',
+                    '只有公立進修部適用，私立進修部沒有補助'
+                ],
+                correctIndex: 2,
+                explanation: '公私立高中職「進修部（進修學校）」的學生，同樣納入高中職免學費補助範圍，讓半工半讀的學生能大幅減輕學費負擔！'
+            },
+            {
+                id: 't6',
+                category: 'tuition',
+                categoryName: '學費與補助政策',
+                pathway: '技術型高中(高職)',
+                question: '高職「建教合作班」除了免學雜費之外，學生在合作事業機構（職場）進行職業技能訓練期間，還能獲得什麼保障？',
+                options: [
+                    '依法領取不低於基本工資的「生活津貼」，並享有勞保與團體保險保障',
+                    '完全沒有薪水，必須倒貼錢給工廠',
+                    '每天工作 16 小時且沒有休假',
+                    '訓練期間不能請病假'
+                ],
+                correctIndex: 0,
+                explanation: '依《高級中等學校建教合作實施及建教生權益保障法》，建教生在合作機構訓練期間，廠商必須發給不低於法定基本工資的「生活津貼」，並投保勞工保險及團體保險，兼顧學習與經濟自立！'
+            },
+            {
+                id: 't7',
+                category: 'tuition',
+                categoryName: '學費與補助政策',
+                pathway: '綜合型高中',
+                question: '小美就讀「綜合型高中」，高二時她選擇了「學術學程」，請問她高二、高三的學費補助會因此被取消嗎？',
+                options: [
+                    '會，選擇學術學程就要補繳高一的學費',
+                    '不會！無論選擇學術學程或專門學程，公私立綜高皆享免學費補助',
+                    '只有選專門學程才有免學費',
+                    '高二開始學費會變成兩倍'
+                ],
+                correctIndex: 1,
+                explanation: '無論在綜合型高中分流選擇「學術學程」或「專門學程」，都屬於高級中等教育階段，公私立皆全面享有免學費補助！'
+            },
+            {
+                id: 't8',
+                category: 'tuition',
+                categoryName: '學費與補助政策',
+                pathway: '五大進路比較',
+                question: '對於「低收入戶、中低收入戶或特殊境遇家庭」的學生，就讀高中職或五專時，除了免學費之外還能申請哪一項額外減免？',
+                options: [
+                    '可依身分減免「雜費」（低收入戶全免、中低收入戶減免 60%）及申請教育補助',
+                    '完全沒有任何額外減免，與一般生相同',
+                    '必須畢業後分期償還學雜費',
+                    '只能申請學校圖書館借書優惠'
+                ],
+                correctIndex: 0,
+                explanation: '低收入戶、中低收入戶、身心障礙學生及身心障礙人士子女、原住民與特殊境遇家庭學生，除了免學費外，還可依法減免「雜費」並申請相關助學金或教育補助！'
+            },
+            {
+                id: 't9',
+                category: 'tuition',
+                categoryName: '學費與補助政策',
+                pathway: '五大進路比較',
+                question: '在公私立高中職都已經「免學費」的情況下，為什麼就讀「私立高中職」每學期要繳的總金額通常還是比「公立高中職」高一些？',
+                options: [
+                    '因為私立學校的「雜費」與「實習實驗費」收費標準高於公立學校',
+                    '因為私立學校沒有納入免學費政策',
+                    '因為公立學校連制服和午餐都全部免費',
+                    '因為私立學校每學期要繳交出國保證金'
+                ],
+                correctIndex: 0,
+                explanation: '政府補助的「免學費」已幫私校學生全額折抵學費，但私校因辦學成本考量，其「雜費」與「實習實驗費」收費標準仍高於公立學校，因此總繳費金額仍會略高於公立學校。'
+            },
+            {
+                id: 't10',
+                category: 'tuition',
+                categoryName: '學費與補助政策',
+                pathway: '五專',
+                question: '就讀「五專後二年（專四、專五）」的大專階段時，若家庭經濟有困難的弱勢學生，除了定額學雜費減免外，還可以申請哪一項政府補助？',
+                options: [
+                    '大專校院弱勢學生助學計畫（依家庭年所得分級補助助學金）',
+                    '國中教育會考報名費退費',
+                    '國小營養午餐補助',
+                    '只有出國讀研究所才能申請補助'
+                ],
+                correctIndex: 0,
+                explanation: '五專後二年比照大專院校，除了私立學校每年 3.5 萬元定額減免外，符合家庭年所得條件者還可額外申請「大專校院弱勢學生助學計畫」，每年再補助 1.5 萬至 2 萬元不等！'
+            },
+
+            // =========================================================================
+            // CATEGORY 3: 未來升學與就業進路 (future) - 10 Questions
+            // =========================================================================
+            {
+                id: 'f1',
+                category: 'future',
+                categoryName: '未來升學與就業進路',
+                pathway: '五專',
+                question: '五專生順利讀完 5 年畢業後，會取得什麼學位？若想繼續升學取得「學士學位（大學文憑）」，最常見的升學管道是什麼？',
+                options: [
+                    '取得「高中畢業證書」，必須重考高中學測',
+                    '取得「副學士學位」，可報考「二技（二年制技術學院）」或大學轉學考（插大）',
+                    '取得「碩士學位」，可直接報考博士班',
+                    '沒有任何學位證明，只能直接就業'
+                ],
+                correctIndex: 1,
+                explanation: '五專畢業生取得的是「副學士學位」（等同大學二年級結業），之後只要再讀「二技（2年）」或插班大學大三，就能順利取得學士學位，也可以直接憑專業證照就業！'
+            },
+            {
+                id: 'f2',
+                category: 'future',
+                categoryName: '未來升學與就業進路',
+                pathway: '技術型高中(高職)',
+                question: '高職生高三時主要參加哪一項大型升學測驗來申請科技大學？又，若在全國技能競賽得獎或取得「乙級技術士證照」，可透過哪一管道獲得加分優待？',
+                options: [
+                    '參加「學測」；透過「繁星推薦」加分',
+                    '參加「統測（四技二專統一入學測驗）」；透過「技優甄審」獲得加分優待',
+                    '參加「國中會考」；透過「免試入學」加分',
+                    '參加「公務人員高普考」；直接分發大學'
+                ],
+                correctIndex: 1,
+                explanation: '高職生主要參加「統測（四技二專統一入學測驗）」。若具備乙級以上技術士證照或技能競賽得獎紀錄，還能報名「技優甄審（及技優保送）」，最高可獲得 15%～50% 不等的總分加分優待！'
+            },
+            {
+                id: 'f3',
+                category: 'future',
+                categoryName: '未來升學與就業進路',
+                pathway: '普通型高中',
+                question: '普通型高中畢業生想進入一般大學，下列哪一項「不是」大學多元入學的主要管道？',
+                options: [
+                    '繁星推薦（看校內成績百分比與學測）',
+                    '申請入學（看學測成績與學習歷程檔案/面試）',
+                    '分發入學（看學測與分科測驗成績）',
+                    '二技聯合登記分發'
+                ],
+                correctIndex: 3,
+                explanation: '繁星推薦、申請入學、分發入學是高中生進一般大學的三大管道（另外還有特殊選才）；「二技」則是五專或二專畢業生進修大學學士學位的管道。'
+            },
+            {
+                id: 'f4',
+                category: 'future',
+                categoryName: '未來升學與就業進路',
+                pathway: '普通型高中',
+                question: '就讀普通型高中的學生，高三時如果想改走技職體系，可以報名科技大學的「四技申請入學」嗎？',
+                options: [
+                    '可以！高中生可憑「學測成績」申請科技大學的四技申請入學',
+                    '完全不行，普通高中生一輩子不能讀科技大學',
+                    '必須先退學重讀高職三年才能申請',
+                    '只能報考夜間部進修學校'
+                ],
+                correctIndex: 0,
+                explanation: '升學管道是暢通的！普通高中生除了考一般大學，也可以拿「學測成績」參加「科技校院日間部四年制申請入學（四技申請）」，進入台科大、北科大等頂尖科大就讀！'
+            },
+            {
+                id: 'f5',
+                category: 'future',
+                categoryName: '未來升學與就業進路',
+                pathway: '綜合型高中',
+                question: '關於「綜合型高中」在升學考試上的雙軌優勢，下列敘述何者「正確」？',
+                options: [
+                    '綜合高中生高三時「可以同時報考學測與統測」，兼具一般大學與科技大學雙向升學彈性',
+                    '綜合高中生只能考學測，絕對不能考統測',
+                    '綜合高中生只能考統測，絕對不能考學測',
+                    '綜合高中生畢業後不能參加任何升學考試'
+                ],
+                correctIndex: 0,
+                explanation: '綜合型高中結合高中與高職課程，學生在符合報考資格下，高三時「可以同時報考學測與統測」，同時具備進入一般大學與科技大學的雙軌升學機會！'
+            },
+            {
+                id: 'f6',
+                category: 'future',
+                categoryName: '未來升學與就業進路',
+                pathway: '進修部/進修學校',
+                question: '高職或高中「進修部」畢業後，若想一邊繼續白天的工作、一邊拿大學文憑，最適合選擇哪一種升學方式？',
+                options: [
+                    '報考科技大學「進修部（夜間/假日班）」或一般大學進修學士班',
+                    '只能出國留學，國內沒有任何大學可讀',
+                    '必須重新讀一次日間部高中三年',
+                    '無法報考任何大學'
+                ],
+                correctIndex: 0,
+                explanation: '進修部畢業取得同等學歷後，可報考各大學與科技大學的「進修部（夜間班或假日班）」或空中大學，持續兼顧工作與高等教育學歷！'
+            },
+            {
+                id: 'f7',
+                category: 'future',
+                categoryName: '未來升學與就業進路',
+                pathway: '五專',
+                question: '五專「護理科」畢業生取得副學士學位後，可以直接報考國家考試（專技人員高等考試）取得「護理師」執照嗎？',
+                options: [
+                    '可以！五專護理科畢業即具備報考護理師國考的資格',
+                    '不行，一定要讀到研究所碩士才能考護理師',
+                    '必須先當 10 年看護才能報考',
+                    '護理師執照不用考試，畢業直接發放'
+                ],
+                correctIndex: 0,
+                explanation: '五專護理科是台灣護理人才的重要搖籃，5 年畢業取得副學士學位後，即可直接報考護理師國家考試，通過後就能投入臨床醫療職場，就業率極高！'
+            },
+            {
+                id: 'f8',
+                category: 'future',
+                categoryName: '未來升學與就業進路',
+                pathway: '技術型高中(高職)',
+                question: '高職生在學期間考取的「丙級技術士證照」與「乙級技術士證照」，在未來升學與就業上有什麼差別？',
+                options: [
+                    '丙級是基礎門檻（可放學習歷程與履歷加分）；乙級難度更高，具備報名「技優甄審」總分加分資格且職場起薪更高',
+                    '丙級比乙級更難考，只有丙級可以加分',
+                    '兩種證照都只是紀念品，對升學和找工作完全沒幫助',
+                    '只有大學畢業才能考丙級證照'
+                ],
+                correctIndex: 0,
+                explanation: '丙級技術士是技能基礎檢定，能證明基本實作能力；乙級技術士難度大幅提升，在升學時可走「技優甄審」獲得加分，進入職場也常是技術主管或高薪職缺的門檻！'
+            },
+            {
+                id: 'f9',
+                category: 'future',
+                categoryName: '未來升學與就業進路',
+                pathway: '技術型高中(高職)',
+                question: '教育部與勞動部推動的「產學攜手合作計畫（3+4專班）」或「雙軌訓練旗艦計畫」，讓高職畢業生可以如何規劃未來？',
+                options: [
+                    '高職畢業後無縫銜接合作科技大學，採「一週工作實習、一週上課」模式，兼顧學士學位與 4 年穩定薪資年資',
+                    '畢業後強制失業兩年才能找工作',
+                    '必須自費數百萬元出國打工度假',
+                    '只能在家自學不能去公司上班'
+                ],
+                correctIndex: 0,
+                explanation: '「產學攜手合作計畫」串聯高職、科技大學與合作企業，讓學生畢業後繼續讀合作科大並領取企業正式薪資，四年後同時拿到「大學學士文憑」與「四年職場工作年資」！'
+            },
+            {
+                id: 'f10',
+                category: 'future',
+                categoryName: '未來升學與就業進路',
+                pathway: '普通型高中',
+                question: '普通高中生在高三下學期參加的「分科測驗」（舊稱指考），主要是用來參加哪一種大學入學管道？',
+                options: [
+                    '大學「分發入學」管道（採計學測部分科目加上分科測驗成績）',
+                    '科技大學「技優保送」管道',
+                    '五專「優先免試入學」管道',
+                    '國中教育會考補考'
+                ],
+                correctIndex: 0,
+                explanation: '若高中生在學測後的「繁星推薦」或「申請入學」尚未錄取理想校系，即可在 7 月參加「分科測驗」，透過「分發入學」管道依成績志願分發進入大學！'
+            },
+
+            // =========================================================================
+            // CATEGORY 4: 適性選擇與性向配對 (aptitude) - 10 Questions
+            // =========================================================================
+            {
+                id: 'a1',
+                category: 'aptitude',
+                categoryName: '適性選擇與性向配對',
+                pathway: '五專',
+                question: '【情境配對】小涵從小就對「英文與日文」充滿熱情，未來想當外商秘書或空服員，而且她「很討厭高三要再經歷一次大型升學考試的壓力」，請問哪條路最適合她？',
+                options: [
+                    '五專「應用外語科」（5年一貫培養語言專業，高三無升學大考壓力）',
+                    '普通型高中（高三準備學測與分科測驗）',
+                    '高職「機械科」（學習車床與機械製圖）',
+                    '進修部（白天在工廠做黑手）'
+                ],
+                correctIndex: 0,
+                explanation: '五專「應用外語科」採五年一貫制，能專注深化外語聽說讀寫與商務溝通能力，且高三不用再考大型升學測驗，非常契合小涵的志向與個性！'
+            },
+            {
+                id: 'a2',
+                category: 'aptitude',
+                categoryName: '適性選擇與性向配對',
+                pathway: '技術型高中(高職)',
+                question: '【情境配對】阿豪在國中家政課與童軍露營時總是負責掌廚，對烘焙與中餐烹調非常有天分，但國文、社會科背誦比較吃力，他最適合選擇哪一種進路？',
+                options: [
+                    '技術型高中（高職）「餐旅群」（如餐飲管理科、烘焙科）',
+                    '普通型高中自然組（專攻物理、化學與微積分）',
+                    '五專「電機工程科」',
+                    '綜合高中「學術學程」'
+                ],
+                correctIndex: 0,
+                explanation: '高職「餐旅群」能讓阿豪發揮烹飪與烘焙長才，透過大量實習課程考取中餐/烘焙技術士證照，未來也能透過統測或技優甄審進入餐旅科技大學（如高餐大）！'
+            },
+            {
+                id: 'a3',
+                category: 'aptitude',
+                categoryName: '適性選擇與性向配對',
+                pathway: '進修部/進修學校',
+                question: '【情境配對】小偉家裡開汽車保養廠，他希望白天就在家裡或外面車廠跟著師傅學修車、賺取薪水貼補家用，晚上再到學校上課拿學歷，請問他應該選擇？',
+                options: [
+                    '高職「進修部（進修學校）」汽車科',
+                    '普通型高中數理資優班',
+                    '五專護理科',
+                    '綜合高中學術學程'
+                ],
+                correctIndex: 0,
+                explanation: '高職「進修部」上課時間在夜間，非常適合白天在職場實作累積經驗、晚上進修理論並取得正式學歷的學生（半工半讀）。'
+            },
+            {
+                id: 'a4',
+                category: 'aptitude',
+                categoryName: '適性選擇與性向配對',
+                pathway: '普通型高中',
+                question: '【情境配對】雅婷喜歡閱讀、分析社會議題，對法律、心理學與國際關係很有興趣，各科成績表現均衡且喜歡探究背後的理論原因，她最適合選擇？',
+                options: [
+                    '普通型高中（透過108課綱多元選修探索，未來考取一般大學法政/社科學系）',
+                    '高職「動力機械群」',
+                    '高職「實用技能學程美髮技術科」',
+                    '五專「食品科學科」'
+                ],
+                correctIndex: 0,
+                explanation: '法律、心理學與國際關係屬於一般大學的學術研究領域，雅婷學科能力均衡且喜歡理論探究，就讀「普通型高中」最能發揮她的優勢！'
+            },
+            {
+                id: 'a5',
+                category: 'aptitude',
+                categoryName: '適性選擇與性向配對',
+                pathway: '綜合型高中',
+                question: '【情境配對】大雄的會考成績落在中段，他對寫程式（資訊）有點興趣，但又怕選了高職之後發現自己其實想考一般大學，父母也希望他多看看再決定。哪種學校最適合他？',
+                options: [
+                    '綜合型高中（高一同時接觸基礎學科與資訊試探課程，高二再決定選學術或專門學程）',
+                    '五專護理科（直接簽約綁定 5 年）',
+                    '高職建教合作班（高一立刻下工廠輪調）',
+                    '進修部夜間班'
+                ],
+                correctIndex: 0,
+                explanation: '「綜合型高中」就是為像大雄這樣「想多一年時間試探、保留學術與技職雙向選擇權」的學生設計的，高二再分流最安心！'
+            },
+            {
+                id: 'a6',
+                category: 'aptitude',
+                categoryName: '適性選擇與性向配對',
+                pathway: '五大進路比較',
+                question: '【迷思破解】家長常說：「會考成績好就一定要讀普通高中，成績不好才去讀高職或五專。」從適性揚才的角度來看，這句話哪裡有誤？',
+                options: [
+                    '完全正確，高職只收成績不好的學生',
+                    '錯誤！許多頂尖高職（如大安高工）與熱門五專（如護理科）錄取門檻極高，選校應依「興趣、性向與能力」而非只看分數',
+                    '錯誤，因為現在已經沒有普通高中了',
+                    '錯誤，因為五專不需要看會考成績'
+                ],
+                correctIndex: 1,
+                explanation: '台灣許多公立高職熱門科系與國立五專（如北商大五專部、國北護五專部）錄取分數甚至高於許多社區高中！選填志願應該以學生的「興趣、性向與實作/理論偏好」為核心考量。'
+            },
+            {
+                id: 'a7',
+                category: 'aptitude',
+                categoryName: '適性選擇與性向配對',
+                pathway: '技術型高中(高職)',
+                question: '【情境配對】小琪家境清寒，希望高中三年不但免學費、連雜費都不用繳，而且在學期間就能透過在合作企業實習領取生活津貼自立更生，她可以優先考慮哪種管道？',
+                options: [
+                    '高職「建教合作班」',
+                    '私立普通高中雙語班',
+                    '一般大學先修班',
+                    '五專自費遊學團'
+                ],
+                correctIndex: 0,
+                explanation: '高職「建教合作班」享有 3 年學雜費全免，且在合作廠商實習期間可領取不低於基本工資的生活津貼，能幫助學生兼顧學業、一技之長與經濟自立！'
+            },
+            {
+                id: 'a8',
+                category: 'aptitude',
+                categoryName: '適性選擇與性向配對',
+                pathway: '技術型高中(高職)',
+                question: '【情境配對】子軒從小喜歡拆解舊電器、焊接電路板，國中參加機器人社團還拿過獎，但對背歷史年代和地理氣候很頭痛，他最適合選擇高職哪一個群科？',
+                options: [
+                    '高職「電機與電子群」（如資訊科、電子科、電機科）',
+                    '高職「家政群」（如幼保科、服裝科）',
+                    '普通高中社會組（主修歷史、地理、公民）',
+                    '五專「護理科」'
+                ],
+                correctIndex: 0,
+                explanation: '子軒具備優秀的空間邏輯與電子實作天分，選擇高職「電機與電子群」能讓他把拆解與焊接的興趣轉化為硬體設計、程式控制與工業配線的專業技能！'
+            },
+            {
+                id: 'a9',
+                category: 'aptitude',
+                categoryName: '適性選擇與性向配對',
+                pathway: '技術型高中(高職)',
+                question: '【情境配對】品妍熱愛插畫、平面排版與攝影，經常幫班級設計海報與班服，她希望高中三年就能累積豐富的設計作品集與視覺傳達技術，未來考取設計類科技大學，她適合？',
+                options: [
+                    '技術型高中（高職）「設計群」（如多媒體設計科、廣告設計科、美工科）',
+                    '高職「農業群」（學習農場經營與畜產保健）',
+                    '高職「海事水產群」（學習輪機與航海技術）',
+                    '進修部夜間會計事務科'
+                ],
+                correctIndex: 0,
+                explanation: '高職「設計群」提供素描、色彩學、電腦繪圖、攝影與專題製作等密集訓練，能讓品妍在高職三年就建立扎實的作品集並考取視覺傳達或印前製程證照！'
+            },
+            {
+                id: 'a10',
+                category: 'aptitude',
+                categoryName: '適性選擇與性向配對',
+                pathway: '五專',
+                question: '【情境配對】家瑜個性溫柔有耐心，喜歡照顧人，看到醫院護理師專業地照護病患覺得很有意義，希望國中畢業後就能直接專攻護理專業、取得副學士學位並考取護理師執照，她最適合？',
+                options: [
+                    '五專「護理科」（5 年一貫專業培育，畢業即可報考護理師國家考試）',
+                    '普通型高中（高一到高三完全沒有護理實習課程）',
+                    '高職「機械群」',
+                    '綜合高中「學術學程」'
+                ],
+                correctIndex: 0,
+                explanation: '台灣護理人才培育以「五專護理科」最為完整，五年一貫結合基礎醫學、護理技術實作與醫院臨床實習，畢業拿副學士學位並可直接考取護理師執照！'
+            }
+        ];
+
+        // 3. PATHWAY ADVICE DATA
+        const PATHWAY_ADVICE = {
+            academic: {
+                title: '🎓 推薦進路：普通型高中',
+                desc: '你適合透過 108 課綱的多元選修與探究實作課程，深化各學科基礎能力，高三時透過學測或分科測驗進入一般大學或頂尖科技大學！'
+            },
+            vocational: {
+                title: '🛠️ 推薦進路：技術型高中（高職）',
+                desc: '你適合在 15 群科中挑選最感興趣的領域（如電機電子、餐旅、設計、商管），透過大量實習考取技術士證照，未來可用統測或技優甄審加分升學，或直接就業！'
+            },
+            fiveyear: {
+                title: '🏥 推薦進路：五年制專科學校（五專）',
+                desc: '五專採 5 年一貫培育，高三免除大型升學考試壓力，畢業直接取得「副學士學位」，可報考護理師等國考執照，或讀二技 2 年拿大學文憑！'
+            },
+            comprehensive: {
+                title: '🧭 推薦進路：綜合型高中',
+                desc: '高一先修習共同基礎與試探課程，多給自己一年時間認識興趣，高二再決定選擇「學術學程」或「專門學程」，高三甚至可雙軌報考學測與統測！'
+            },
+            evening: {
+                title: '🌙 推薦進路：進修部（進修學校）',
+                desc: '白天先進入職場累積實務經驗與收入、晚上到學校上課進修，同樣享有免學費補助，3 年畢業取得與日間部同等效力的正式學歷！'
+            }
+        };
+
+        // 4. GAME STATE
+        let gameState = {
+            mode: 'all',
+            timerEnabled: true,
+            timerDuration: 20, // 5 to 60 seconds
+            questions: [],
+            lastCustomQuestions: [],
+            lastCustomShuffle: true,
+            currentIndex: 0,
+            score: 0,
+            combo: 0,
+            maxCombo: 0,
+            lives: 3,
+            timeLeft: 20,
+            timerInterval: null,
+            isAnswered: false,
+            history: []
+        };
+
+        let teacherModalState = {
+            selectionMode: 'random',
+            randomCount: 15,
+            manualSelectedIds: new Set(['c1', 'c2', 't1', 't2', 'f1', 'f2', 'a1', 'a2', 'a5', 'a6'])
+        };
+
+        // 5. INITIALIZATION & KEYBOARD SHORTCUTS
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimerEnabled(true);
+            syncTimerDuration(20);
+            renderEncyclopedia('all');
+            renderManualQuestionPicker();
+            updateCustomStartButtonLabel();
+
+            // Keyboard Shortcuts during Gameplay (1-4 or A-D to answer, Enter/Space for next)
+            document.addEventListener('keydown', (e) => {
+                const quizView = document.getElementById('view-quiz');
+                if (quizView.classList.contains('hidden')) return;
+
+                if (!gameState.isAnswered) {
+                    const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+                    const idx = keyMap[e.key.toLowerCase()];
+                    if (idx !== undefined) {
+                        const btns = document.querySelectorAll('#options-grid button');
+                        if (btns[idx]) btns[idx].click();
+                    }
+                } else if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    nextQuestion();
+                }
+            });
+        });
+
+        // 6. TIMER CONTROLS (COMPACT STRIP + MODAL SYNC)
+        function formatSecondsLabel(sec) {
+            sec = parseInt(sec, 10);
+            return sec === 60 ? '60秒 (1分)' : `${sec} 秒`;
+        }
+
+        function stepTimerDuration(delta) {
+            setTimerEnabled(true);
+            syncTimerDuration(gameState.timerDuration + delta);
+        }
+
+        function syncTimerDuration(val) {
+            const sec = Math.min(60, Math.max(5, parseInt(val, 10) || 20));
+            gameState.timerDuration = sec;
+
+            const stripLabel = document.getElementById('strip-timer-label');
+            const modalSlider = document.getElementById('modal-timer-slider');
+            const modalBadge = document.getElementById('modal-timer-badge');
+
+            if (stripLabel) stripLabel.textContent = formatSecondsLabel(sec);
+            if (modalSlider) modalSlider.value = sec;
+            if (modalBadge) modalBadge.textContent = sec === 60 ? '60 秒 (1分鐘)' : `${sec} 秒`;
+
+            document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+                const btnSec = parseInt(btn.dataset.sec, 10);
+                if (btnSec === sec) {
+                    btn.className = 'timer-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white border border-indigo-600 transition-colors';
+                } else {
+                    btn.className = 'timer-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white hover:bg-indigo-100 text-slate-700 border border-slate-200 transition-colors';
+                }
+            });
+        }
+
+        function setTimerEnabled(enabled) {
+            gameState.timerEnabled = enabled;
+            const pillTimed = document.getElementById('pill-timed-mode');
+            const pillRelaxed = document.getElementById('pill-relaxed-mode');
+            const modalToggle = document.getElementById('modal-timer-toggle');
+            const modalText = document.getElementById('modal-timer-toggle-text');
+            const modalControls = document.getElementById('modal-timer-controls');
+
+            if (modalToggle) modalToggle.checked = enabled;
+
+            if (enabled) {
+                pillTimed.className = 'cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-indigo-700 shadow-sm border border-indigo-200 transition-all select-none';
+                pillRelaxed.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-xs sm:text-sm transition-all select-none';
+                if (modalText) modalText.textContent = '開啟限時模式';
+                if (modalControls) modalControls.classList.remove('opacity-40', 'pointer-events-none');
+            } else {
+                pillTimed.className = 'cursor-pointer flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all select-none opacity-75';
+                pillRelaxed.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm border border-emerald-200 font-black text-xs sm:text-sm transition-all select-none';
+                if (modalText) modalText.textContent = '目前為不限時模式';
+                if (modalControls) modalControls.classList.add('opacity-40', 'pointer-events-none');
+            }
+        }
+
+        // 7. VIEW NAVIGATION & QUIZ ENGINE
+        function showView(viewId) {
+            ['view-home', 'view-quiz', 'view-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            clearInterval(gameState.timerInterval);
+            showView('view-home');
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuiz(mode, customQuestions = null, shouldShuffle = true) {
+            clearInterval(gameState.timerInterval);
+            gameState.mode = mode;
+            gameState.currentIndex = 0;
+            gameState.score = 0;
+            gameState.combo = 0;
+            gameState.maxCombo = 0;
+            gameState.lives = 3;
+            gameState.history = [];
+
+            const modeNames = {
+                all: '全領域綜合挑戰',
+                curriculum: '主題一：學制與學習內容',
+                tuition: '主題二：學費與補助政策',
+                future: '主題三：未來升學與就業',
+                aptitude: '主題四：適性選擇與配對',
+                wrong: '錯題加強重練',
+                custom: '教師自訂測驗'
+            };
+            document.getElementById('hud-mode-badge').textContent = modeNames[mode] || '升學挑戰';
+
+            if (customQuestions) {
+                gameState.lastCustomQuestions = [...customQuestions];
+                gameState.lastCustomShuffle = shouldShuffle;
+                gameState.questions = shouldShuffle ? shuffleArray(customQuestions) : [...customQuestions];
+            } else if (mode === 'all') {
+                gameState.questions = shuffleArray(QUESTION_BANK).slice(0, 15);
+            } else {
+                const filtered = QUESTION_BANK.filter(q => q.category === mode);
+                gameState.questions = shuffleArray(filtered);
+            }
+
+            updateHUD();
+            showView('view-quiz');
+            renderQuestion();
+        }
+
+        function restartCurrentMode() {
+            if (gameState.mode === 'wrong') {
+                startQuiz('all');
+            } else if (gameState.mode === 'custom' && gameState.lastCustomQuestions.length > 0) {
+                startQuiz('custom', gameState.lastCustomQuestions, gameState.lastCustomShuffle);
+            } else {
+                startQuiz(gameState.mode);
+            }
+        }
+
+        function retryWrongQuestions() {
+            const wrongQs = gameState.history.filter(h => !h.isCorrect).map(h => h.questionObj);
+            if (wrongQs.length > 0) {
+                startQuiz('wrong', wrongQs, true);
+            }
+        }
+
+        function updateHUD() {
+            const total = gameState.questions.length;
+            const current = Math.min(gameState.currentIndex + 1, total);
+            document.getElementById('hud-current').textContent = current;
+            document.getElementById('hud-total').textContent = total;
+            document.getElementById('hud-score').textContent = gameState.score;
+
+            const pct = ((gameState.currentIndex) / total) * 100;
+            document.getElementById('hud-progress-bar').style.width = `${Math.max(5, pct)}%`;
+
+            // Lives display (Zen infinite badge when relaxed mode)
+            const livesEl = document.getElementById('hud-lives');
+            if (!gameState.timerEnabled) {
+                livesEl.className = 'flex items-center gap-1 bg-emerald-50 px-2.5 py-1.5 rounded-xl border border-emerald-200 text-emerald-700 font-bold text-xs';
+                livesEl.innerHTML = '<i class="fa-solid fa-leaf"></i> <span>輕鬆練習</span>';
+            } else {
+                livesEl.className = 'flex items-center gap-1 bg-rose-50 px-2.5 py-1.5 rounded-xl border border-rose-100 text-rose-500 text-sm';
+                let hearts = '';
+                for (let i = 0; i < 3; i++) {
+                    hearts += i < gameState.lives
+                        ? '<i class="fa-solid fa-heart"></i>'
+                        : '<i class="fa-regular fa-heart text-rose-200"></i>';
+                }
+                livesEl.innerHTML = hearts;
+            }
+
+            // Combo badge
+            const comboBox = document.getElementById('hud-combo-box');
+            if (gameState.combo >= 2) {
+                comboBox.classList.remove('hidden');
+                comboBox.classList.add('flex');
+                document.getElementById('hud-combo').textContent = gameState.combo;
+            } else {
+                comboBox.classList.add('hidden');
+                comboBox.classList.remove('flex');
+            }
+        }
+
+        function renderQuestion() {
+            clearInterval(gameState.timerInterval);
+            gameState.isAnswered = false;
+
+            const q = gameState.questions[gameState.currentIndex];
+            const card = document.getElementById('question-card');
+            card.classList.remove('animate-shake');
+
+            document.getElementById('q-category-tag').textContent = q.categoryName;
+            document.getElementById('q-pathway-tag').textContent = q.pathway;
+            document.getElementById('q-text').textContent = q.question;
+
+            // Hide explanation
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            // Render 2x2 Options
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = q.options.map((opt, idx) => `
+                <button type="button" onclick="handleAnswer(${idx})" class="btn-3d w-full text-left p-4 sm:p-5 rounded-2xl bg-slate-50/90 hover:bg-indigo-50/80 border-2 border-slate-200 hover:border-indigo-400 border-b-4 transition-all flex items-start gap-3.5 group">
+                    <span class="font-num w-8 h-8 rounded-xl bg-white group-hover:bg-indigo-600 text-slate-700 group-hover:text-white border border-slate-200 group-hover:border-indigo-600 font-black text-sm flex items-center justify-center shrink-0 transition-colors shadow-xs">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-bold text-slate-700 group-hover:text-slate-900 leading-snug pt-0.5">
+                        ${opt}
+                    </span>
+                </button>
+            `).join('');
+
+            // Timer Setup
+            const timerContainer = document.getElementById('timer-container');
+            if (gameState.timerEnabled) {
+                timerContainer.classList.remove('hidden');
+                startQuestionTimer();
+            } else {
+                timerContainer.classList.add('hidden');
+            }
+
+            updateHUD();
+        }
+
+        function startQuestionTimer() {
+            const maxSec = gameState.timerDuration || 20;
+            gameState.timeLeft = maxSec;
+            const timerText = document.getElementById('timer-text');
+            const timerBar = document.getElementById('timer-bar');
+
+            timerText.textContent = `${maxSec}s`;
+            timerBar.style.width = '100%';
+            timerBar.className = 'h-full bg-emerald-500 transition-all duration-200 rounded-full';
+
+            gameState.timerInterval = setInterval(() => {
+                gameState.timeLeft -= 0.2;
+                const displaySec = Math.max(0, Math.ceil(gameState.timeLeft));
+                timerText.textContent = `${displaySec}s`;
+
+                const pct = Math.max(0, (gameState.timeLeft / maxSec) * 100);
+                timerBar.style.width = `${pct}%`;
+
+                if (displaySec <= 5 || pct <= 25) {
+                    timerBar.className = 'h-full bg-rose-500 transition-all duration-200 rounded-full';
+                } else if (pct <= 50) {
+                    timerBar.className = 'h-full bg-amber-500 transition-all duration-200 rounded-full';
+                }
+
+                if (gameState.timeLeft <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    handleAnswer(-1);
+                }
+            }, 200);
+        }
+
+        function handleAnswer(selectedIndex) {
+            if (gameState.isAnswered) return;
+            gameState.isAnswered = true;
+            clearInterval(gameState.timerInterval);
+
+            const q = gameState.questions[gameState.currentIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            const btns = document.querySelectorAll('#options-grid button');
+
+            btns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50/80', 'hover:border-indigo-400');
+                const badge = btn.querySelector('span:first-child');
+
+                if (idx === q.correctIndex) {
+                    btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 border-b-4 flex items-start gap-3.5 shadow-sm';
+                    badge.className = 'font-num w-8 h-8 rounded-xl bg-emerald-500 text-white font-black text-sm flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl bg-rose-50 border-2 border-rose-500 border-b-4 flex items-start gap-3.5';
+                    badge.className = 'font-num w-8 h-8 rounded-xl bg-rose-500 text-white font-black text-sm flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                } else {
+                    btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl bg-slate-50/60 border-2 border-slate-200/70 flex items-start gap-3.5 opacity-55';
+                }
+            });
+
+            // Score & Lives Calculation
+            let earnedPoints = 0;
+            if (isCorrect) {
+                gameState.combo += 1;
+                if (gameState.combo > gameState.maxCombo) gameState.maxCombo = gameState.combo;
+
+                const maxSec = gameState.timerDuration || 20;
+                const speedBonus = gameState.timerEnabled ? Math.round((gameState.timeLeft / maxSec) * 40) : 20;
+                const comboBonus = (gameState.combo - 1) * 15;
+                earnedPoints = 100 + speedBonus + comboBonus;
+                gameState.score += earnedPoints;
+
+                if (gameState.combo >= 3 && typeof confetti === 'function') {
+                    confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+                }
+            } else {
+                gameState.combo = 0;
+                if (gameState.timerEnabled) {
+                    gameState.lives = Math.max(0, gameState.lives - 1);
+                }
+                document.getElementById('question-card').classList.add('animate-shake');
+            }
+
+            gameState.history.push({ questionObj: q, userIndex: selectedIndex, isCorrect });
+            updateHUD();
+
+            // Show Explanation Card
+            const expBox = document.getElementById('explanation-box');
+            const expIcon = document.getElementById('exp-icon');
+            const expTitle = document.getElementById('exp-title');
+            const expText = document.getElementById('exp-text');
+            const nextBtn = document.getElementById('next-btn');
+
+            expBox.classList.remove('hidden', 'bg-emerald-50/80', 'border-emerald-300', 'bg-rose-50/80', 'border-rose-300');
+            if (isCorrect) {
+                expBox.classList.add('bg-emerald-50/80', 'border-emerald-300');
+                expIcon.className = 'w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0 mt-0.5';
+                expIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                expTitle.className = 'font-black text-base text-emerald-800';
+                expTitle.textContent = `答對了！+${earnedPoints} 分（升學小百科解析）`;
+            } else {
+                expBox.classList.add('bg-rose-50/80', 'border-rose-300');
+                expIcon.className = 'w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center text-lg shrink-0 mt-0.5';
+                expIcon.innerHTML = '<i class="fa-solid fa-lightbulb"></i>';
+                expTitle.className = 'font-black text-base text-rose-800';
+                expTitle.textContent = selectedIndex === -1 ? '時間到囉！來看看正確解析：' : '差一點點！來看看正確解析：';
+            }
+
+            expText.textContent = q.explanation;
+
+            const isLast = gameState.currentIndex >= gameState.questions.length - 1 || (gameState.timerEnabled && gameState.lives <= 0);
+            nextBtn.innerHTML = isLast
+                ? '<span>查看結算成績</span><i class="fa-solid fa-flag-checkered"></i>'
+                : '<span>下一題</span><i class="fa-solid fa-arrow-right"></i>';
+        }
+
+        function nextQuestion() {
+            const isOutOfLives = gameState.timerEnabled && gameState.lives <= 0;
+            if (gameState.currentIndex >= gameState.questions.length - 1 || isOutOfLives) {
+                finishQuiz();
+            } else {
+                gameState.currentIndex += 1;
+                renderQuestion();
+            }
+        }
+
+        // 8. RESULTS SCREEN
+        function finishQuiz() {
+            clearInterval(gameState.timerInterval);
+            document.getElementById('hud-progress-bar').style.width = '100%';
+            showView('view-result');
+
+            const totalAnswered = gameState.history.length;
+            const correctCount = gameState.history.filter(h => h.isCorrect).length;
+            const wrongCount = totalAnswered - correctCount;
+            const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+
+            document.getElementById('res-score').textContent = gameState.score;
+            document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('res-combo').textContent = gameState.maxCombo;
+
+            // Rank & Celebrations
+            const rankBadge = document.getElementById('result-rank-badge');
+            const resTitle = document.getElementById('result-title');
+            const resSub = document.getElementById('result-subtitle');
+
+            if (accuracy >= 85) {
+                rankBadge.textContent = '🏆 升學領航大師';
+                resTitle.textContent = '太厲害了！五大進路瞭若指掌！';
+                resSub.textContent = '你已經完全掌握國中升學的核心關鍵，選填志願一定能做出最適合的決定！';
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+                }
+            } else if (accuracy >= 60) {
+                rankBadge.textContent = '🌟 適性探索達人';
+                resTitle.textContent = '表現很棒！掌握了大部分升學重點！';
+                resSub.textContent = '針對答錯的題目再複習一下，你就能成為班上的升學小顧問囉！';
+            } else {
+                rankBadge.textContent = '🌱 升學潛力新星';
+                resTitle.textContent = '很好的開始！透過遊戲認識新制度！';
+                resSub.textContent = '建議點擊「錯題重練」或打開「五大進路圖鑑」再挑戰一次！';
+            }
+
+            // Wrong retry button
+            const retryBtn = document.getElementById('retry-wrong-btn');
+            if (wrongCount > 0) {
+                retryBtn.classList.remove('hidden');
+                retryBtn.classList.add('flex');
+                document.getElementById('wrong-count-num').textContent = wrongCount;
+            } else {
+                retryBtn.classList.add('hidden');
+                retryBtn.classList.remove('flex');
+            }
+
+            // 4-Theme Breakdown
+            const categories = [
+                { id: 'curriculum', name: '學制與學習內容', color: 'bg-blue-500' },
+                { id: 'tuition', name: '學費與補助政策', color: 'bg-emerald-500' },
+                { id: 'future', name: '未來升學與就業', color: 'bg-amber-500' },
+                { id: 'aptitude', name: '適性選擇與配對', color: 'bg-purple-500' }
+            ];
+
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = categories.map(cat => {
+                const items = gameState.history.filter(h => h.questionObj.category === cat.id);
+                if (items.length === 0) {
+                    return `
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-bold text-slate-400">
+                                <span>${cat.name}</span>
+                                <span>本次未測驗</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full"></div>
+                        </div>
+                    `;
+                }
+                const ok = items.filter(i => i.isCorrect).length;
+                const pct = Math.round((ok / items.length) * 100);
+                return `
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs font-bold">
+                            <span class="text-slate-700">${cat.name}</span>
+                            <span class="font-num text-slate-600">${ok}/${items.length} 題 (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full ${cat.color} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showPathwayMatch(key) {
+            const info = PATHWAY_ADVICE[key];
+            if (!info) return;
+            const box = document.getElementById('pathway-match-result');
+            box.innerHTML = `
+                <p class="font-black text-indigo-800 text-sm mb-1">${info.title}</p>
+                <p class="text-slate-600 leading-relaxed">${info.desc}</p>
+            `;
+        }
+
+        // 9. TEACHER CUSTOMIZATION MODAL LOGIC
+        function openTeacherModal() {
+            document.getElementById('teacher-modal-error').classList.add('hidden');
+            setTimerEnabled(gameState.timerEnabled);
+            syncTimerDuration(gameState.timerDuration);
+            updateRandomPoolLimit();
+            updateManualCountUI();
+            updateCustomStartButtonLabel();
+
+            document.getElementById('teacher-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTeacherModal() {
+            document.getElementById('teacher-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function switchSelectionMode(mode) {
+            teacherModalState.selectionMode = mode;
+            document.getElementById('teacher-modal-error').classList.add('hidden');
+
+            const randomBtn = document.getElementById('sel-mode-random-btn');
+            const manualBtn = document.getElementById('sel-mode-manual-btn');
+            const randomPanel = document.getElementById('panel-random-mode');
+            const manualPanel = document.getElementById('panel-manual-mode');
+
+            if (mode === 'random') {
+                randomBtn.className = 'p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 text-left transition-all flex items-start gap-3';
+                randomBtn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+                manualBtn.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-left transition-all flex items-start gap-3';
+                manualBtn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 mt-0.5';
+
+                randomPanel.classList.remove('hidden');
+                manualPanel.classList.add('hidden');
+            } else {
+                manualBtn.className = 'p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 text-left transition-all flex items-start gap-3';
+                manualBtn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+                randomBtn.className = 'p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-left transition-all flex items-start gap-3';
+                randomBtn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center shrink-0 mt-0.5';
+
+                manualPanel.classList.remove('hidden');
+                randomPanel.classList.add('hidden');
+            }
+            updateCustomStartButtonLabel();
+        }
+
+        function getSelectedRandomThemes() {
+            return Array.from(document.querySelectorAll('.theme-pool-cb:checked')).map(cb => cb.value);
+        }
+
+        function updateRandomPoolLimit() {
+            const themes = getSelectedRandomThemes();
+            const maxCount = themes.length * 10;
+            const maxText = document.getElementById('random-pool-max-text');
+            const slider = document.getElementById('random-count-slider');
+            const input = document.getElementById('random-count-input');
+
+            maxText.textContent = maxCount;
+            if (maxCount === 0) {
+                slider.min = 0;
+                slider.max = 0;
+                slider.value = 0;
+                input.value = 0;
+                teacherModalState.randomCount = 0;
+            } else {
+                slider.min = 1;
+                slider.max = maxCount;
+                input.min = 1;
+                input.max = maxCount;
+                if (teacherModalState.randomCount > maxCount) {
+                    teacherModalState.randomCount = maxCount;
+                } else if (teacherModalState.randomCount < 1) {
+                    teacherModalState.randomCount = Math.min(10, maxCount);
+                }
+                slider.value = teacherModalState.randomCount;
+                input.value = teacherModalState.randomCount;
+            }
+            updateCustomStartButtonLabel();
+        }
+
+        function syncRandomCount(val) {
+            const themes = getSelectedRandomThemes();
+            const maxCount = themes.length * 10;
+            if (maxCount === 0) return;
+
+            let num = parseInt(val, 10);
+            if (isNaN(num)) num = 1;
+            num = Math.min(maxCount, Math.max(1, num));
+            teacherModalState.randomCount = num;
+
+            document.getElementById('random-count-slider').value = num;
+            document.getElementById('random-count-input').value = num;
+            updateCustomStartButtonLabel();
+        }
+
+        function renderManualQuestionPicker() {
+            const container = document.getElementById('manual-question-groups');
+            const groups = [
+                { id: 'curriculum', title: '主題一：學制與學習內容', badgeClass: 'bg-blue-100 text-blue-700' },
+                { id: 'tuition', title: '主題二：學費與補助政策', badgeClass: 'bg-emerald-100 text-emerald-700' },
+                { id: 'future', title: '主題三：未來升學與就業進路', badgeClass: 'bg-amber-100 text-amber-700' },
+                { id: 'aptitude', title: '主題四：適性選擇與性向配對', badgeClass: 'bg-purple-100 text-purple-700' }
+            ];
+
+            container.innerHTML = groups.map(g => {
+                const qs = QUESTION_BANK.filter(q => q.category === g.id);
+                const itemsHTML = qs.map((q, idx) => {
+                    const isChecked = teacherModalState.manualSelectedIds.has(q.id) ? 'checked' : '';
+                    return `
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200 cursor-pointer transition-colors">
+                            <input type="checkbox" class="manual-q-cb w-4 h-4 accent-indigo-600 rounded mt-0.5 shrink-0" data-qid="${q.id}" data-cat="${g.id}" ${isChecked} onchange="toggleManualQuestion('${q.id}', this.checked)">
+                            <div class="text-xs leading-relaxed">
+                                <span class="font-num font-black text-indigo-600 mr-1">#${idx + 1}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] mr-1">${q.pathway}</span>
+                                <span class="text-slate-700 font-medium">${q.question}</span>
+                            </div>
+                        </label>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="rounded-2xl border border-slate-200 overflow-hidden">
+                        <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-lg font-black text-xs ${g.badgeClass}">${g.title}</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="toggleGroupManual('${g.id}', true)" class="px-2 py-0.5 rounded bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200 font-bold text-[11px]">本主題全選</button>
+                                <button type="button" onclick="toggleGroupManual('${g.id}', false)" class="px-2 py-0.5 rounded bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 font-bold text-[11px]">取消</button>
+                            </div>
+                        </div>
+                        <div class="p-2 divide-y divide-slate-100">
+                            ${itemsHTML}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleManualQuestion(qId, checked) {
+            if (checked) teacherModalState.manualSelectedIds.add(qId);
+            else teacherModalState.manualSelectedIds.delete(qId);
+            updateManualCountUI();
+            updateCustomStartButtonLabel();
+        }
+
+        function toggleGroupManual(catId, selectAll) {
+            QUESTION_BANK.filter(q => q.category === catId).forEach(q => {
+                if (selectAll) teacherModalState.manualSelectedIds.add(q.id);
+                else teacherModalState.manualSelectedIds.delete(q.id);
+            });
+            document.querySelectorAll(`.manual-q-cb[data-cat="${catId}"]`).forEach(cb => {
+                cb.checked = selectAll;
+            });
+            updateManualCountUI();
+            updateCustomStartButtonLabel();
+        }
+
+        function selectAllManual(selectAll) {
+            QUESTION_BANK.forEach(q => {
+                if (selectAll) teacherModalState.manualSelectedIds.add(q.id);
+                else teacherModalState.manualSelectedIds.delete(q.id);
+            });
+            document.querySelectorAll('.manual-q-cb').forEach(cb => {
+                cb.checked = selectAll;
+            });
+            updateManualCountUI();
+            updateCustomStartButtonLabel();
+        }
+
+        function updateManualCountUI() {
+            const countEl = document.getElementById('manual-selected-count');
+            if (countEl) countEl.textContent = teacherModalState.manualSelectedIds.size;
+        }
+
+        function updateCustomStartButtonLabel() {
+            const btnLabel = document.getElementById('start-custom-btn-label');
+            if (!btnLabel) return;
+            const count = teacherModalState.selectionMode === 'random'
+                ? teacherModalState.randomCount
+                : teacherModalState.manualSelectedIds.size;
+            btnLabel.textContent = `開始測驗 (共 ${count} 題)`;
+        }
+
+        function startTeacherCustomQuiz() {
+            const errBox = document.getElementById('teacher-modal-error');
+            const errText = document.getElementById('teacher-modal-error-text');
+            errBox.classList.add('hidden');
+
+            if (teacherModalState.selectionMode === 'random') {
+                const themes = getSelectedRandomThemes();
+                if (themes.length === 0 || teacherModalState.randomCount <= 0) {
+                    errText.textContent = '請至少勾選 1 個測驗主題並設定 1 題以上的題數！';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                const pool = QUESTION_BANK.filter(q => themes.includes(q.category));
+                const chosen = shuffleArray(pool).slice(0, teacherModalState.randomCount);
+                closeTeacherModal();
+                startQuiz('custom', chosen, true);
+            } else {
+                const selectedIds = teacherModalState.manualSelectedIds;
+                if (selectedIds.size === 0) {
+                    errText.textContent = '請在下方題目清單中至少勾選 1 道題目！';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                const chosen = QUESTION_BANK.filter(q => selectedIds.has(q.id));
+                const shouldShuffle = document.getElementById('manual-shuffle-cb').checked;
+                closeTeacherModal();
+                startQuiz('custom', chosen, shouldShuffle);
+            }
+        }
+
+        // 10. ENCYCLOPEDIA MODAL LOGIC
+        function openEncyclopedia() {
+            document.getElementById('encyclopedia-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEncyclopedia() {
+            document.getElementById('encyclopedia-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function renderEncyclopedia(filterId) {
+            document.querySelectorAll('.enc-tab-btn').forEach(btn => {
+                if (btn.dataset.tab === filterId) {
+                    btn.className = 'enc-tab-btn px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs whitespace-nowrap';
+                } else {
+                    btn.className = 'enc-tab-btn px-3.5 py-1.5 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 font-bold text-xs whitespace-nowrap';
+                }
+            });
+
+            const items = filterId === 'all'
+                ? ENCYCLOPEDIA_DATA
+                : ENCYCLOPEDIA_DATA.filter(item => item.id === filterId);
+
+            const content = document.getElementById('encyclopedia-content');
+            content.innerHTML = items.map(item => `
+                <div class="rounded-2xl p-5 border-2 ${item.colorClass} space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-white shadow-xs flex items-center justify-center text-slate-700">
+                                <i class="${item.icon}"></i>
+                            </span>
+                            <h3 class="text-lg font-black text-slate-800">${item.name}</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-black ${item.badgeClass}">${item.badge}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="bg-white/85 p-3.5 rounded-xl border border-black/5">
+                            <p class="font-black text-slate-700 mb-1"><i class="fa-solid fa-book text-blue-500 mr-1.5"></i>學習內容</p>
+                            <p class="text-slate-600 leading-relaxed">${item.curriculum}</p>
+                        </div>
+                        <div class="bg-white/85 p-3.5 rounded-xl border border-black/5">
+                            <p class="font-black text-slate-700 mb-1"><i class="fa-solid fa-coins text-emerald-500 mr-1.5"></i>學費與補助</p>
+                            <p class="text-slate-600 leading-relaxed">${item.tuition}</p>
+                        </div>
+                        <div class="bg-white/85 p-3.5 rounded-xl border border-black/5">
+                            <p class="font-black text-slate-700 mb-1"><i class="fa-solid fa-signs-post text-amber-500 mr-1.5"></i>未來升學與就業</p>
+                            <p class="text-slate-600 leading-relaxed">${item.future}</p>
+                        </div>
+                        <div class="bg-white/85 p-3.5 rounded-xl border border-black/5">
+                            <p class="font-black text-slate-700 mb-1"><i class="fa-solid fa-user-check text-purple-500 mr-1.5"></i>適合就讀對象</p>
+                            <p class="text-slate-600 leading-relaxed">${item.suitable}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
